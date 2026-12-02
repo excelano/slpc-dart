@@ -3,11 +3,10 @@
 
 /// What a reader will spend on a file before it knows it holds a container.
 ///
-/// Slipcase §6 requires a bound on the flyleaf's decompressed size and on the
-/// depth it is parsed to, and leaves the numbers to the reader. A container
-/// over any bound is undetermined, never non-conformant, because the bound is
-/// the reader's and not a property of the file.
+/// A container over any bound is undetermined, never non-conformant, because
+/// the bound is the reader's and not a property of the file (§6).
 class Limits {
+  /// Bounds for a read, each with a default.
   const Limits({
     this.flyleafBytes = 256 * 1024,
     this.flyleafDepth = 64,

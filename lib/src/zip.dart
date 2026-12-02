@@ -1,6 +1,8 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+// ignore_for_file: public_member_api_docs
+
 import 'dart:convert';
 import 'dart:io' show ZLibDecoder;
 import 'dart:typed_data';
@@ -10,10 +12,6 @@ import 'crc32.dart';
 import 'limits.dart';
 import 'problems.dart';
 import 'source.dart';
-
-// One parser reads both the member list and the member bytes. Two parsers
-// that resolve a directory differently let a container be validated over one
-// set of members and served from another; with one there is nothing to split.
 
 const _eocdSignature = 0x06054B50;
 const _zip64LocatorSignature = 0x07064B50;
@@ -43,8 +41,6 @@ class Entry {
   final Uint8List nameBytes;
   final bool utf8Flag;
 
-  /// The name decoded as §2.1 says, or null where a name flagged UTF-8 is not
-  /// UTF-8 and so has no decoding and equals nothing.
   final String? name;
 
   final EntryKind kind;
@@ -143,8 +139,6 @@ class Archive {
       if (zHere != zCount || zDisk != 0 || zDirectoryDisk != 0 || locatorDisk != 0 || disks != 1) {
         throw const NotAContainer('the Zip64 record describes more than one disk');
       }
-      // §2.1: where both records are present they must agree. A field the
-      // plain record leaves at its sentinel defers to the Zip64 one.
       final agree =
           (count == 0xFFFF || count == zCount) &&
           (size == 0xFFFFFFFF || size == zSize) &&
@@ -285,17 +279,11 @@ class Archive {
     return EntryKind.regular;
   }
 
-  /// The entries whose decoded name is [want], compared exactly as §2.1 says.
   List<Entry> named(String want) => [
     for (final e in entries)
       if (e.name == want) e,
   ];
 
-  /// The member's bytes, inflated, in chunks, refusing past [limit] bytes.
-  ///
-  /// Throws [LimitExceeded] past the limit and [FormatException] when the
-  /// bytes are damaged: a bad local header, a failed inflate, a size or CRC
-  /// that disagrees with the central directory.
   Iterable<Uint8List> chunks(Entry entry, int limit) sync* {
     if (entry.size > limit) {
       throw LimitExceeded(

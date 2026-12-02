@@ -6,6 +6,7 @@ import 'dart:typed_data';
 
 /// Random access to the bytes of a file that may or may not be a container.
 abstract interface class ByteSource {
+  /// The number of bytes in the file.
   int get length;
 
   /// Exactly [count] bytes from [offset], or a [RangeError] where the source
@@ -13,7 +14,9 @@ abstract interface class ByteSource {
   Uint8List read(int offset, int count);
 }
 
+/// A file already in memory.
 class BytesSource implements ByteSource {
+  /// A source over [_bytes].
   BytesSource(this._bytes);
 
   final Uint8List _bytes;
@@ -30,6 +33,7 @@ class BytesSource implements ByteSource {
 
 /// A file read through a [RandomAccessFile] the caller owns and closes.
 class FileSource implements ByteSource {
+  /// A source over [_file], read from wherever its position is left.
   FileSource(this._file) : length = _file.lengthSync();
 
   final RandomAccessFile _file;

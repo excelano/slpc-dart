@@ -186,7 +186,7 @@ void main() {
         try {
           Container.fromBytes(bytes).readContentBytes();
         } on SlipcaseException {
-          // Damage the directory cannot see shows up as unavailable content.
+          continue;
         }
       }
     }

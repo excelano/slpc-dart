@@ -1,6 +1,8 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+// ignore_for_file: public_member_api_docs
+
 final _table = List<int>.generate(256, (n) {
   var c = n;
   for (var k = 0; k < 8; k++) {
@@ -9,7 +11,6 @@ final _table = List<int>.generate(256, (n) {
   return c;
 }, growable: false);
 
-/// The CRC-32 ZIP records for a member, computed incrementally.
 class Crc32 {
   int _crc = 0xFFFFFFFF;
 

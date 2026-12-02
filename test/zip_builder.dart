@@ -6,8 +6,6 @@ import 'dart:typed_data';
 
 import 'package:slpc/src/crc32.dart';
 
-/// A ZIP of stored members, built the plain way, for cases the corpus does
-/// not carry.
 Uint8List storedZip(Map<String, String> members) {
   final out = BytesBuilder();
   final directory = BytesBuilder();

@@ -1,6 +1,8 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+// ignore_for_file: public_member_api_docs
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -8,8 +10,6 @@ import 'package:toml/toml.dart';
 
 import 'problems.dart';
 
-/// A parsed flyleaf: its text with any byte order mark removed, and its
-/// document as nested maps and lists in source key order.
 class ParsedFlyleaf {
   ParsedFlyleaf(this.text, this.document);
 
@@ -43,10 +43,6 @@ ParsedFlyleaf parseFlyleaf(Uint8List bytes, int maxDepth) {
   }
 }
 
-/// The deepest nesting of brackets and braces outside strings and comments.
-///
-/// A conservative upper bound on what the parser will recurse through, found
-/// without recursing, so that §6's depth bound is applied before parsing.
 int nestingDepth(String text) {
   var depth = 0, deepest = 0, i = 0;
   final n = text.length;

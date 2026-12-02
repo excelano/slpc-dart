@@ -1,8 +1,8 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
-/// IBM code page 437's upper half, the same table slpc-rust and the Rust zip
-/// crate use, so that implementations cannot disagree about a name.
+// ignore_for_file: public_member_api_docs
+
 const _high = <int>[
   0x00c7, 0x00fc, 0x00e9, 0x00e2, 0x00e4, 0x00e0, 0x00e5, 0x00e7, //
   0x00ea, 0x00eb, 0x00e8, 0x00ef, 0x00ee, 0x00ec, 0x00c4, 0x00c5,

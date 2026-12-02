@@ -1,6 +1,7 @@
 // Author: David M. Anderson
 // Built with AI assistance (Claude, Anthropic)
 
+/// The name of the flyleaf member.
 const flyleafMember = 'slipcase.flyleaf.toml';
 
 /// Why [name] cannot be a `content.file` under §2.3, or null where it can.

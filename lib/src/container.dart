@@ -54,16 +54,16 @@ class Container {
   /// [displayName] before showing it.
   final String contentName;
 
-  /// Why the content file cannot be served, or null where it can.
-  ///
-  /// Always null for a conformant container whose content file is readable.
-  /// For an out-of-scope container the content file is located on a best
-  /// effort basis and this says where that failed.
+  /// Why the content file cannot be served, or null where it can. For an
+  /// out-of-scope container the content file is located on a best effort
+  /// basis.
   final String? contentProblem;
 
+  /// Reads [source].
   static Container open(ByteSource source, {Limits limits = const Limits()}) =>
       _open(source, limits);
 
+  /// Reads [bytes].
   static Container fromBytes(Uint8List bytes, {Limits limits = const Limits()}) =>
       _open(BytesSource(bytes), limits);
 
@@ -72,10 +72,11 @@ class Container {
   static Container fromFile(RandomAccessFile file, {Limits limits = const Limits()}) =>
       _open(FileSource(file), limits);
 
+  /// Whether the container declares the version this library reads.
   bool get versionRecognised => verdict is Conformant;
 
   /// The flyleaf as nested maps and lists, keys in source order, unknown keys
-  /// kept. TOML dates and times arrive as the `toml` package's value types.
+  /// kept. Dates and times are the `toml` package's value types.
   Map<String, dynamic> get flyleaf => _flyleaf.document;
 
   /// The flyleaf's source text, without a byte order mark.
@@ -108,6 +109,7 @@ class Container {
     }
   }
 
+  /// The content file's bytes in one piece, as [readContent] reads them.
   Uint8List readContentBytes() {
     final builder = BytesBuilder(copy: false);
     for (final chunk in readContent()) {
@@ -171,8 +173,6 @@ Container _open(ByteSource source, Limits limits) {
   );
 }
 
-/// Appendix C: a 1.0 container names its flyleaf and content key differently.
-/// It is out of scope, and opened so that a viewer can still show it.
 Container _openLegacy(Archive archive, Limits limits) {
   final legacy = archive.named(_legacyFlyleafMember);
   if (legacy.length != 1) {
@@ -244,7 +244,6 @@ String _requiredString(ParsedFlyleaf flyleaf, String key, [String? inner]) {
   return value;
 }
 
-/// The single regular member named [contentName], or why §2 finds none.
 (Entry?, String?) _locate(Archive archive, String contentName) {
   final problem = contentNameProblem(contentName);
   if (problem != null) return (null, problem);
