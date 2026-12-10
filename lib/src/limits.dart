@@ -8,7 +8,7 @@
 class Limits {
   /// Bounds for a read, each with a default.
   const Limits({
-    this.flyleafBytes = 256 * 1024,
+    this.flyleafBytes = 1024 * 1024,
     this.flyleafDepth = 64,
     this.members = 10000,
     this.contentBytes = 2 * 1024 * 1024 * 1024,

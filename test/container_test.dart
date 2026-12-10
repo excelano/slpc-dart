@@ -76,6 +76,17 @@ void main() {
       );
     });
 
+    test('the default flyleaf bound is slpc-rust\'s, 1 MiB', () {
+      Uint8List container(int padding) => storedZip({
+            'slipcase.flyleaf.toml':
+                'slipcase_version = "1.1"\npad = "${'a' * padding}"\n[content]\nfile = "p.txt"\n',
+            'p.txt': 'x',
+          });
+      expect(validate(BytesSource(container(400000))), isA<Conformant>());
+      expect(validate(BytesSource(container(1024 * 1024 - 100))), isA<Conformant>());
+      expect(validate(BytesSource(container(1024 * 1024))), isA<Undetermined>());
+    });
+
     test('a content file over the content bound is refused when read', () {
       final c = Container.fromBytes(
         _case('accept/minimal'),
