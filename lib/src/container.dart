@@ -181,7 +181,7 @@ Container _openLegacy(Archive archive, Limits limits) {
   final ParsedFlyleaf flyleaf;
   try {
     flyleaf = _readFlyleaf(archive, legacy.single, limits);
-  } on SlipcaseException {
+  } on NotAContainer {
     throw const NotAContainer('the archive holds no member named $flyleafMember');
   }
   final version = flyleaf.document['slipcase_version'];

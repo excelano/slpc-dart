@@ -62,6 +62,25 @@ void main() {
     });
   });
 
+  group('damage', () {
+    test('an unreadable 1.0 flyleaf is undetermined, not missing', () {
+      const text = 'slipcase_version = "1.0"\n[payload]\nfile = "a.txt"\n';
+      final bytes = storedZip({'slipcase.metadata.toml': text, 'a.txt': 'x'});
+      expect(validate(BytesSource(bytes)), isA<OutOfScope>());
+      final at = latin1.decode(bytes).indexOf(text);
+      bytes[at] ^= 1;
+      expect(validate(BytesSource(bytes)), isA<Undetermined>());
+    });
+
+    test('a 1.0 name over a flyleaf that does not declare 1.0 is no flyleaf', () {
+      final bytes = storedZip({'slipcase.metadata.toml': 'title = 1\n', 'a.txt': 'x'});
+      expect(
+        validate(BytesSource(bytes)),
+        isA<NonConformant>().having((v) => v.reason, 'reason', contains('no member named')),
+      );
+    });
+  });
+
   group('limits', () {
     test('a flyleaf over the size bound is undetermined', () {
       final bytes = _case('accept/flyleaf-high-compression-ratio');
