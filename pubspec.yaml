@@ -2,7 +2,7 @@ name: slpc
 description: >-
   Read Slipcase containers: a ZIP archive binding one content file to a TOML
   flyleaf that describes it. Validates against the Slipcase specification.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/excelano/slpc-dart
 homepage: https://slipcaseformat.org
 topics: [slipcase, zip, toml, metadata]
