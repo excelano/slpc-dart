@@ -159,6 +159,9 @@ class Archive {
         'the central directory does not lie where the end of central directory record places it',
       );
     }
+    if (count * 46 > size) {
+      throw const NotAContainer('the central directory ends before it says it does');
+    }
     if (count > limits.members) {
       throw LimitExceeded(
         'the archive holds $count members, more than the ${limits.members} this reader allows',

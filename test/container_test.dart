@@ -79,6 +79,22 @@ void main() {
         isA<NonConformant>().having((v) => v.reason, 'reason', contains('no member named')),
       );
     });
+
+    test('a count no directory could hold is non-conformant whatever the limit', () {
+      final bytes = storedZip({
+        'slipcase.flyleaf.toml': 'slipcase_version = "1.1"\n[content]\nfile = "a.txt"\n',
+        'a.txt': 'x',
+      });
+      final eocd = bytes.length - 22;
+      for (final at in [eocd + 8, eocd + 10]) {
+        bytes[at] = 60000 & 0xFF;
+        bytes[at + 1] = 60000 >> 8;
+      }
+      expect(
+        validate(BytesSource(bytes)),
+        isA<NonConformant>().having((v) => v.reason, 'reason', contains('ends before')),
+      );
+    });
   });
 
   group('limits', () {
