@@ -63,11 +63,10 @@ int _u32(Uint8List b, int at) => _u16(b, at) | _u16(b, at + 2) << 16;
 int _u64(Uint8List b, int at) => _u32(b, at) + _u32(b, at + 4) * 0x100000000;
 
 class Archive {
-  Archive._(this._source, this.entries, this._directoryStart);
+  Archive._(this._source, this.entries);
 
   final ByteSource _source;
   final List<Entry> entries;
-  final int _directoryStart;
 
   static Archive read(ByteSource source, Limits limits) {
     try {
@@ -129,6 +128,10 @@ class Archive {
       final record = source.read(zipAt, 56);
       if (_u32(record, 0) != _zip64EocdSignature) {
         throw const NotAContainer('the Zip64 locator does not point at a Zip64 record');
+      }
+      final recordSize = _u64(record, 4);
+      if (recordSize < 44 || recordSize + 12 != eocdStart - 20 - zipAt) {
+        throw const NotAContainer('the Zip64 record does not end where its locator begins');
       }
       final zDisk = _u32(record, 16);
       final zDirectoryDisk = _u32(record, 20);
@@ -200,7 +203,9 @@ class Archive {
         final tag = _u16(extra, e);
         final length = _u16(extra, e + 2);
         final body = e + 4;
-        if (body + length > extra.length) break;
+        if (body + length > extra.length) {
+          throw const NotAContainer('an extra field runs past the end of its record');
+        }
         if (tag == 0x7075) {
           throw const NotAContainer(
             'a member carries extra field 0x7075, which replaces the name '
@@ -258,7 +263,7 @@ class Archive {
     if (p != directory.length) {
       throw const NotAContainer('the central directory holds more than its record counts');
     }
-    return Archive._(source, entries, offset);
+    return Archive._(source, entries);
   }
 
   static EntryKind _kind(int host, int external, String? name) {
@@ -303,8 +308,8 @@ class Archive {
       throw const FormatException('a member\'s local header is missing');
     }
     final dataStart = entry.localOffset + 30 + _u16(local, 26) + _u16(local, 28);
-    if (dataStart + entry.compressedSize > _directoryStart) {
-      throw const FormatException('a member\'s data runs into the central directory');
+    if (dataStart + entry.compressedSize > _source.length) {
+      throw const FormatException('a member\'s data runs past the end of the archive');
     }
 
     final crc = Crc32();
