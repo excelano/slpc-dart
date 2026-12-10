@@ -8,6 +8,14 @@ This package is the Dart implementation of the format, written natively rather t
 Rust reference implementation, [slpc-rust](https://github.com/excelano/slpc-rust). It reads and
 validates; it does not write.
 
+## Install
+
+```sh
+dart pub add slpc
+```
+
+or `flutter pub add slpc` in a Flutter project.
+
 ## Use
 
 ```dart
@@ -32,6 +40,8 @@ try {
 `validate` returns the verdict alone: conformant, non-conformant, undetermined, or out of scope
 for a container declaring a version this package does not know. A container declaring another
 version still opens, with its verdict saying so, so that a viewer can show it with a warning.
+`example/example.dart` validates a container named on the command line and prints its verdict and
+flyleaf.
 
 ## Untrusted input
 
